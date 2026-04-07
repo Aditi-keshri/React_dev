@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #e2e8f0;
+  font-family: 'Manrope', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* These background layers are split up so each one can animate independently. */
+.animated-gradient {
+  position: absolute;
+  inset: -20%;
+  z-index: -3;
+  background:
+    linear-gradient(120deg, rgba(114, 221, 247, 0.2), rgba(120, 119, 198, 0.16), rgba(255, 138, 101, 0.18), rgba(246, 198, 103, 0.16));
+  background-size: 220% 220%;
+  filter: blur(36px);
+  opacity: 0.95;
+  animation: gradient-shift 18s ease-in-out infinite;
+}
+
+.gradient-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(114, 221, 247, 0.16), transparent 22%),
+    radial-gradient(circle at 80% 22%, rgba(255, 138, 101, 0.16), transparent 26%),
+    radial-gradient(circle at 60% 78%, rgba(120, 119, 198, 0.18), transparent 24%),
+    linear-gradient(140deg, rgba(4, 16, 29, 0.9), rgba(10, 22, 37, 0.74), rgba(18, 35, 58, 0.92));
+  animation: mesh-drift 22s ease-in-out infinite alternate;
+}
+
+.starfield,
+.particle-stream {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.starfield {
+  z-index: -1;
+  opacity: 0.7;
+}
+
+.starfield::before,
+.starfield::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-repeat: repeat;
+}
+
+.starfield-far::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(114, 221, 247, 0.55) 0 1px, transparent 1.8px);
+  background-size: 190px 190px, 240px 240px;
+  background-position: 0 0, 60px 90px;
+  animation: drift-stars 90s linear infinite;
+  opacity: 0.45;
+}
+
+.starfield-far::after {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.8px);
+  background-size: 280px 280px;
+  background-position: 140px 100px;
+  animation: twinkle-stars 7s ease-in-out infinite alternate;
+  opacity: 0.4;
+}
+
+.starfield-near::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.3px, transparent 2px),
+    radial-gradient(circle, rgba(246, 198, 103, 0.65) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle, rgba(120, 119, 198, 0.55) 0 1.4px, transparent 2.2px);
+  background-size: 150px 150px, 220px 220px, 200px 200px;
+  background-position: 15px 40px, 100px 130px, 180px 20px;
+  animation: drift-stars-near 55s linear infinite;
+  opacity: 0.55;
+}
+
+.starfield-near::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle, rgba(114, 221, 247, 0.85) 0 1.4px, transparent 2.2px);
+  background-size: 320px 320px, 260px 260px;
+  background-position: 80px 120px, 220px 50px;
+  animation: twinkle-stars 4.5s ease-in-out infinite alternate;
+  opacity: 0.5;
+}
+
+.particle-stream {
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle-stream::before,
+.particle-stream::after {
+  content: '';
+  position: absolute;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 9999px;
+  filter: blur(1px);
+  opacity: 0.36;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(114, 221, 247, 0.48) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle, rgba(246, 198, 103, 0.38) 0 1.1px, transparent 2px);
+  background-size: 90px 90px, 130px 130px, 150px 150px;
+}
+
+.particle-stream-left::before {
+  left: -12rem;
+  bottom: -18rem;
+  animation: particles-rise 28s linear infinite;
+}
+
+.particle-stream-left::after {
+  left: 8%;
+  bottom: -24rem;
+  animation: particles-rise 34s linear infinite;
+  animation-delay: 6s;
+}
+
+.particle-stream-right::before {
+  right: -14rem;
+  top: 18%;
+  animation: particles-drift 30s linear infinite;
+}
+
+.particle-stream-right::after {
+  right: 12%;
+  top: 40%;
+  animation: particles-drift 36s linear infinite;
+  animation-delay: 8s;
+}
+
+.glass-panel {
+  backdrop-filter: blur(24px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(237, 244, 255, 0.74)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
+  box-shadow:
+    0 30px 80px rgba(8, 17, 31, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+/* Shared card helpers keep the premium look reusable across login and signup. */
+.card-depth {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.auth-showcase {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(107, 210, 255, 0.72), transparent 22%),
+    linear-gradient(145deg, rgba(86, 188, 255, 0.95), rgba(175, 154, 255, 0.82) 42%, rgba(255, 182, 193, 0.82) 72%, rgba(255, 133, 110, 0.82));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 28px 80px rgba(8, 17, 31, 0.22);
+}
+
+/* The showcase art is intentionally CSS-only so the layout has no image dependency. */
+.auth-showcase-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.18;
+}
+
+.auth-showcase-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 22%, rgba(8, 17, 31, 0.14) 100%),
+    radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.14), transparent 24%);
+}
+
+.auth-showcase-waves {
+  position: absolute;
+  inset: -6%;
+  background:
+    radial-gradient(ellipse at 18% 58%, rgba(255, 255, 255, 0.96) 0 7%, rgba(212, 235, 255, 0.9) 8%, rgba(255, 173, 188, 0.72) 11.5%, transparent 14%),
+    radial-gradient(ellipse at 24% 58%, rgba(255, 255, 255, 0.96) 0 10%, rgba(210, 231, 255, 0.88) 11.5%, rgba(255, 163, 183, 0.68) 15%, transparent 18.5%),
+    radial-gradient(ellipse at 33% 58%, rgba(255, 255, 255, 0.96) 0 13%, rgba(210, 231, 255, 0.84) 14.5%, rgba(255, 163, 183, 0.62) 18.5%, transparent 22%),
+    radial-gradient(ellipse at 45% 58%, rgba(255, 255, 255, 0.94) 0 17%, rgba(210, 231, 255, 0.8) 18.5%, rgba(255, 163, 183, 0.56) 23%, transparent 27%),
+    radial-gradient(ellipse at 60% 58%, rgba(255, 255, 255, 0.9) 0 22%, rgba(210, 231, 255, 0.74) 23%, rgba(255, 163, 183, 0.5) 28%, transparent 33%);
+  opacity: 0.98;
+  transform: rotate(-8deg) scale(1.03);
+}
+
+.auth-showcase-rings {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 62%, rgba(255, 255, 255, 0.95) 0 6.5%, transparent 7.5%),
+    radial-gradient(circle at 18% 62%, rgba(255, 255, 255, 0.4) 9%, transparent 9.8%),
+    radial-gradient(circle at 18% 62%, rgba(255, 255, 255, 0.28) 13.4%, transparent 14.1%),
+    radial-gradient(circle at 18% 62%, rgba(255, 255, 255, 0.2) 18.5%, transparent 19.1%);
+  opacity: 0.48;
+}
+
+.auth-showcase-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(42px);
+  opacity: 0.42;
+}
+
+.auth-showcase-glow-cyan {
+  height: 12rem;
+  width: 12rem;
+  left: -2rem;
+  top: 1rem;
+  background: rgba(120, 222, 255, 0.72);
+}
+
+.auth-showcase-glow-coral {
+  width: 14rem;
+  height: 14rem;
+  right: -3rem;
+  bottom: -2rem;
+  background: rgba(255, 148, 145, 0.42);
+}
+
+.field-ring {
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.16);
+}
+
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(114, 221, 247, 0.16), transparent 30%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.22), transparent 32%);
+  pointer-events: none;
+}
+
+.glow-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(78px);
+  opacity: 0.7;
+  mix-blend-mode: screen;
+  animation: blob-float 14s ease-in-out infinite;
+}
+
+.glow-orb-cyan {
+  top: 3%;
+  left: -4rem;
+  height: 15rem;
+  width: 15rem;
+  background: rgba(114, 221, 247, 0.35);
+}
+
+.glow-orb-coral {
+  right: -3rem;
+  top: 15%;
+  height: 18rem;
+  width: 18rem;
+  background: rgba(255, 138, 101, 0.26);
+  animation-delay: 1.6s;
+  animation-duration: 16s;
+}
+
+.glow-orb-violet {
+  bottom: 2%;
+  left: 40%;
+  height: 14rem;
+  width: 14rem;
+  background: rgba(120, 119, 198, 0.24);
+  animation-delay: 0.8s;
+  animation-duration: 17s;
+}
+
+.glow-orb-gold {
+  left: 18%;
+  top: 58%;
+  height: 12rem;
+  width: 12rem;
+  background: rgba(246, 198, 103, 0.2);
+  animation-delay: 2.4s;
+  animation-duration: 19s;
+}
+
+.Toastify__toast {
+  border-radius: 16px;
+  font-family: 'Manrope', sans-serif;
+}
+
+.Toastify__toast-theme--colored.Toastify__toast--success {
+  background: linear-gradient(135deg, #0f9f74, #0b6b63);
+}
+
+.Toastify__toast-theme--colored.Toastify__toast--error {
+  background: linear-gradient(135deg, #e85d75, #bb365f);
+}
+
+@keyframes gradient-shift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    background-position: 0% 50%;
+  }
+
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+    background-position: 100% 50%;
+  }
+
+  100% {
+    transform: translate3d(-2%, 3%, 0) scale(1.02);
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes mesh-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+
+  50% {
+    transform: translate3d(-12px, 22px, 0) scale(0.96);
+  }
+
+  75% {
+    transform: translate3d(18px, 10px, 0) scale(1.03);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drift-stars {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-120px, 80px, 0);
+  }
+}
+
+@keyframes drift-stars-near {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-180px, 120px, 0);
+  }
+}
+
+@keyframes twinkle-stars {
+  0% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes particles-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.32;
+  }
+
+  85% {
+    opacity: 0.22;
+  }
+
+  100% {
+    transform: translate3d(140px, -320px, 0) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particles-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.28;
+  }
+
+  80% {
+    opacity: 0.22;
+  }
+
+  100% {
+    transform: translate3d(-180px, 220px, 0) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .glow-orb-cyan {
+    top: -2rem;
+    left: -5rem;
+  }
+
+  .glow-orb-coral {
+    right: -6rem;
+    top: 35%;
+  }
+
+  .glow-orb-violet {
+    bottom: -2rem;
+    left: auto;
+    right: 10%;
+  }
+
+  .glow-orb-gold {
+    left: auto;
+    right: 22%;
+    top: 62%;
+  }
+
+  .particle-stream::before,
+  .particle-stream::after {
+    width: 30rem;
+    height: 30rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient,
+  .gradient-mesh,
+  .glow-orb,
+  .starfield::before,
+  .starfield::after,
+  .particle-stream::before,
+  .particle-stream::after {
+    animation: none;
+  }
+
+  .card-depth {
+    transform: none !important;
+  }
+}
